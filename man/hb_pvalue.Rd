@@ -2,7 +2,7 @@
 \alias{hb_pvalue}
 \title{Hoeffding-Bentkus p-value for a risk hypothesis}
 \usage{
-hb_pvalue(risk_hat, n, alpha)
+hb_pvalue(risk_hat, n, alpha, binary = FALSE)
 }
 \arguments{
 \item{risk_hat}{Empirical risk(s), each in \eqn{[0, 1]}.}
@@ -10,6 +10,11 @@ hb_pvalue(risk_hat, n, alpha)
 \item{n}{Calibration sample size (a single positive integer).}
 
 \item{alpha}{Target risk level, a single number in \eqn{(0, 1)}.}
+
+\item{binary}{Set to \code{TRUE} when the loss is binary (0/1): the Bentkus
+term then needs no factor \code{e} and the p-value is tighter
+(Angelopoulos et al., 2022, Section 3.2). Using it for non-binary
+losses invalidates the p-value.}
 }
 \value{
 A numeric vector of p-values in \eqn{[0, 1]}, the same length as

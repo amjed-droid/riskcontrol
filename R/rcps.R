@@ -51,19 +51,25 @@
 #' conservative. If no grid value qualifies, the procedure abstains:
 #' `lambda_hat` is `NA` and `feasible` is `FALSE`.
 #'
-#' Two bounds are available. `"wsr"` (the default) is the
+#' Three bounds are available. `"wsr"` (the default) is the
 #' Waudby-Smith-Ramdas hedged capital bound, which adapts to the variance
 #' of the loss and is the bound Bates et al. recommend for bounded losses;
 #' it is much tighter than Hoeffding when the loss variance is small.
 #' `"hoeffding"` is the simple bound
 #' \eqn{\hat R^+(\lambda) = \hat R_n(\lambda)
 #'   + B\sqrt{\log(1/\delta)/(2n)}},
-#' included for comparison and teaching.
+#' included for comparison and teaching. `"bernstein"` is the empirical
+#' Bernstein bound of Maurer and Pontil (2009), as used by Bates et al.
+#' (2021): with \eqn{\hat\sigma^2} the sample variance of the rescaled
+#' losses, \eqn{\hat R^+(\lambda) = \hat R_n(\lambda)
+#'   + B\left(\sqrt{2\hat\sigma^2\log(2/\delta)/n}
+#'   + 7\log(2/\delta)/(3(n-1))\right)}. It adapts to the loss variance
+#' like `"wsr"` but is usually wider; it needs `n >= 2`.
 #'
 #' @inheritParams crc_calibrate
 #' @param delta Guarantee-failure probability, a single number in `(0, 1)`.
-#' @param bound Upper confidence bound to use: `"wsr"` (default) or
-#'   `"hoeffding"`.
+#' @param bound Upper confidence bound to use: `"wsr"` (default),
+#'   `"hoeffding"` or `"bernstein"`.
 #' @return An object of class `riskcontrol_rcps`: a list with components
 #'   `lambda_hat` (selected value, or `NA` if none qualifies), `index`,
 #'   `feasible`, `alpha`, `delta`, `B`, `n`, `bound`, and `table`, a data
@@ -76,6 +82,10 @@
 #'   Waudby-Smith, I. and Ramdas, A. (2024). Estimating Means of Bounded
 #'   Random Variables by Betting. *Journal of the Royal Statistical
 #'   Society: Series B*, 86(1), 1--27. \doi{10.1093/jrsssb/qkad009}
+#'
+#'   Maurer, A. and Pontil, M. (2009). Empirical Bernstein Bounds and
+#'   Sample Variance Penalization. In *Proceedings of the 22nd Annual
+#'   Conference on Learning Theory*.
 #' @examples
 #' set.seed(1)
 #' lambda <- seq(0.5, 1, by = 0.05)
@@ -86,7 +96,7 @@
 #'                bound = "hoeffding")
 #' @export
 rcps_calibrate <- function(losses, lambda, alpha, delta = 0.1, B = 1,
-                           bound = c("wsr", "hoeffding")) {
+                           bound = c("wsr", "hoeffding", "bernstein")) {
   bound <- match.arg(bound)
   .validate_losses(losses, lambda, B = B,
                    require_increasing_lambda = TRUE,
@@ -98,6 +108,15 @@ rcps_calibrate <- function(losses, lambda, alpha, delta = 0.1, B = 1,
   risk <- empirical_risk(losses)
   ucb <- if (bound == "hoeffding") {
     risk + B * sqrt(log(1 / delta) / (2 * n))
+  } else if (bound == "bernstein") {
+    if (n < 2L) {
+      stop("The Bernstein bound needs at least 2 calibration observations.",
+           call. = FALSE)
+    }
+    # Empirical Bernstein bound on the rescaled [0, 1] losses.
+    var_hat <- apply(losses / B, 2L, stats::var)
+    risk + B * (sqrt(2 * var_hat * log(2 / delta) / n) +
+                  7 * log(2 / delta) / (3 * (n - 1)))
   } else {
     # Rescale to [0, 1] losses, as required by the WSR bound.
     B * apply(losses / B, 2L, .wsr_ucb, delta = delta)
@@ -132,11 +151,11 @@ rcps_calibrate <- function(losses, lambda, alpha, delta = 0.1, B = 1,
 
 #' @export
 print.riskcontrol_rcps <- function(x, ...) {
-  label <- if (identical(x$bound, "wsr")) {
-    "Waudby-Smith-Ramdas bound"
-  } else {
-    "Hoeffding bound"
-  }
+  label <- switch(x$bound,
+    wsr = "Waudby-Smith-Ramdas bound",
+    hoeffding = "Hoeffding bound",
+    bernstein = "empirical Bernstein bound"
+  )
   cat("Risk-controlling prediction sets (", label, ")\n", sep = "")
   cat("  target risk alpha :", format(x$alpha), "\n")
   cat("  delta             :", format(x$delta), "\n")

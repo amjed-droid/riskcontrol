@@ -1,6 +1,12 @@
 # riskcontrol 0.1.0.9000 (development version)
 
 * Initial development version.
+* `rcps_calibrate()` gains `bound = "bernstein"`, the empirical
+  Bernstein bound of Maurer and Pontil (2009).
+* `hb_pvalue()` and `ltt_calibrate()` gain `binary = TRUE` for the
+  tighter Hoeffding-Bentkus p-value for 0/1 losses.
+* `ltt_calibrate_multi()`: Learn then Test for several simultaneous
+  risks (e.g. FNR and FDR together) with joint FWER control.
 * `crc_calibrate()`: conformal risk control over a lambda grid.
 * `rcps_calibrate()`: risk-controlling prediction sets with the
   Waudby-Smith-Ramdas hedged capital bound (default) or a Hoeffding

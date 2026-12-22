@@ -11,6 +11,7 @@ level. It implements three complementary frameworks from the literature:
 | `crc_calibrate()` | Conformal Risk Control (Angelopoulos et al., 2024) | Expected test loss at most `alpha`, under exchangeability |
 | `rcps_calibrate()` | Risk-Controlling Prediction Sets (Bates et al., 2021) | Risk at most `alpha` with probability at least `1 - delta` over the calibration sample |
 | `ltt_calibrate()` | Learn then Test (Angelopoulos et al., 2022) | Every certified parameter value has risk at most `alpha`, simultaneously, with probability at least `1 - delta`; the loss need not be monotone |
+| `ltt_calibrate_multi()` | Learn then Test, multiple risks | Every certified value controls all risks at their target levels simultaneously, with probability at least `1 - delta` |
 
 ## Input convention
 
@@ -44,7 +45,9 @@ selection can be audited.
 
 Development version 0.1.0.9000. Not yet on CRAN. RCPS uses the
 Waudby-Smith--Ramdas bound by default (recommended by Bates et al. for
-bounded losses), with the Hoeffding bound available for comparison.
+bounded losses), with Hoeffding and empirical Bernstein bounds
+available for comparison. Learn then Test supports the tighter binary
+Hoeffding-Bentkus p-value and several simultaneous risks.
 Loss-matrix helpers build the calibration matrix for multi-class,
 multi-label (FNR/FDR) and binary (FNR/FPR) classification and for
 regression intervals. See the vignette for a guided tour comparing the three guarantees.

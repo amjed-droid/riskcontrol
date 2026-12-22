@@ -8,7 +8,8 @@ ltt_calibrate(
   alpha,
   delta = 0.1,
   B = 1,
-  method = c("bonferroni", "holm", "fixed_sequence")
+  method = c("bonferroni", "holm", "fixed_sequence"),
+  binary = FALSE
 )
 }
 \arguments{
@@ -28,6 +29,9 @@ value in this order is reported as \code{lambda_hat}.}
 
 \item{method}{Multiple-testing procedure: \code{"bonferroni"},
 \code{"holm"} or \code{"fixed_sequence"}.}
+
+\item{binary}{Set to \code{TRUE} when every loss is 0 or \code{B}, for the
+tighter binary Hoeffding-Bentkus p-value; see \code{\link[=hb_pvalue]{hb_pvalue()}}.}
 }
 \value{
 An object of class \code{riskcontrol_ltt}: a list with components

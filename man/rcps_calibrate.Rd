@@ -8,7 +8,7 @@ rcps_calibrate(
   alpha,
   delta = 0.1,
   B = 1,
-  bound = c("wsr", "hoeffding")
+  bound = c("wsr", "hoeffding", "bernstein")
 )
 }
 \arguments{
@@ -25,8 +25,8 @@ from least to most conservative.}
 
 \item{B}{Upper bound on the loss.}
 
-\item{bound}{Upper confidence bound to use: \code{"wsr"} (default) or
-\code{"hoeffding"}.}
+\item{bound}{Upper confidence bound to use: \code{"wsr"} (default),
+\code{"hoeffding"} or \code{"bernstein"}.}
 }
 \value{
 An object of class \code{riskcontrol_rcps}: a list with components
