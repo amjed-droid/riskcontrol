@@ -1,6 +1,9 @@
 # riskcontrol 0.1.0.9000 (development version)
 
 * Initial development version.
+* `calibrate_by_group()`: group-conditional (Mondrian) risk control,
+  calibrating separately within each group with an optional
+  Bonferroni split of delta for a simultaneous guarantee.
 * `plot()` methods for all calibration results, showing the empirical
   risk, the compared bound or certified values, and the target level.
 * The Waudby-Smith-Ramdas bound is now solved with Brent's method

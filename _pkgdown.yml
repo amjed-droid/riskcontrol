@@ -22,6 +22,7 @@ reference:
       - ltt_calibrate
       - ltt_calibrate_multi
       - hb_pvalue
+      - calibrate_by_group
   - title: Diagnostics
     contents:
       - diagnose_calibration

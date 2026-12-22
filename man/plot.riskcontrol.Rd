@@ -4,6 +4,7 @@
 \alias{plot.riskcontrol_rcps}
 \alias{plot.riskcontrol_ltt}
 \alias{plot.riskcontrol_ltt_multi}
+\alias{plot.riskcontrol_groups}
 \title{Plot a calibration result}
 \usage{
 \method{plot}{riskcontrol_crc}(x, ...)
@@ -13,6 +14,8 @@
 \method{plot}{riskcontrol_ltt}(x, ...)
 
 \method{plot}{riskcontrol_ltt_multi}(x, ...)
+
+\method{plot}{riskcontrol_groups}(x, ...)
 }
 \arguments{
 \item{x}{A calibration result from \code{\link[=crc_calibrate]{crc_calibrate()}},
