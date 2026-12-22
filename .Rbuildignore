@@ -1,3 +1,5 @@
 ^PROJECT_PLAN\.md$
 ^\.github$
 ^simulations$
+^_pkgdown\.yml$
+^docs$

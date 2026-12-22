@@ -1,0 +1,54 @@
+url: https://amjed-droid.github.io/riskcontrol/
+
+template:
+  bootstrap: 5
+  light-switch: true
+
+home:
+  title: riskcontrol
+  description: >
+    Distribution-free risk control in R: Conformal Risk Control,
+    Risk-Controlling Prediction Sets and Learn then Test, with
+    loss-matrix helpers for classification, multi-label, binary and
+    regression tasks.
+
+reference:
+  - title: Calibration
+    desc: >
+      The three calibration frameworks and the multi-risk extension.
+    contents:
+      - crc_calibrate
+      - rcps_calibrate
+      - ltt_calibrate
+      - ltt_calibrate_multi
+      - hb_pvalue
+  - title: Diagnostics
+    contents:
+      - diagnose_calibration
+      - empirical_risk
+  - title: Loss matrices
+    desc: >
+      Build calibration loss matrices from model scores.
+    contents:
+      - loss_matrix_classification
+      - loss_matrix_multilabel
+      - loss_matrix_binary
+      - loss_matrix_regression
+
+articles:
+  - title: Articles
+    contents:
+      - riskcontrol
+
+navbar:
+  structure:
+    left: [intro, reference, articles, news]
+    right: [search, github, lightswitch]
+  components:
+    github:
+      icon: fa-github
+      href: https://github.com/amjed-droid/riskcontrol
+      aria-label: GitHub
+
+development:
+  mode: release
