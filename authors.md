@@ -8,14 +8,14 @@
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/amjed-droid/riskcontrol/blob/main/DESCRIPTION)
+[`inst/CITATION`](https://github.com/amjed-droid/riskcontrol/blob/main/inst/CITATION)
 
-Jabbar A (2026). *riskcontrol: Distribution-Free Risk Control for
-Predictive Algorithms*. R package version 0.1.0.9000,
+Jabbar A (2026). *riskcontrol: Distribution-Free Risk Control*. R
+package version 0.1.0.9000,
 <https://amjed-droid.github.io/riskcontrol/>.
 
     @Manual{,
-      title = {riskcontrol: Distribution-Free Risk Control for Predictive Algorithms},
+      title = {{riskcontrol}: Distribution-Free Risk Control},
       author = {Ahmed Sattar Jabbar},
       year = {2026},
       note = {R package version 0.1.0.9000},

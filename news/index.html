@@ -43,6 +43,7 @@
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.1.0.9000" id="riskcontrol-0109000-development-version">riskcontrol 0.1.0.9000 (development version)<a class="anchor" aria-label="anchor" href="#riskcontrol-0109000-development-version"></a></h2>
 <ul><li>Initial development version.</li>
+<li>All calibration functions and <code><a href="../reference/diagnose_calibration.html">diagnose_calibration()</a></code> accept a <code>riskcontrol_losses</code> object directly, taking <code>lambda</code> and <code>B</code> from it; <code><a href="../reference/ltt_calibrate_multi.html">ltt_calibrate_multi()</a></code> accepts a list of such objects.</li>
 <li>
 <code><a href="../reference/rcps_calibrate.html">rcps_calibrate()</a></code> gains <code>bound = "bernstein"</code>, the empirical Bernstein bound of Maurer and Pontil (2009).</li>
 <li>

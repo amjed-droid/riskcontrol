@@ -60,6 +60,7 @@
   <main id="main" class="col-md-9"><div class="section level1">
 <div class="page-header"><h1 id="riskcontrol">riskcontrol<a class="anchor" aria-label="anchor" href="#riskcontrol"></a>
 </h1></div>
+<p><a href="https://github.com/amjed-droid/riskcontrol/actions/workflows/R-CMD-check.yaml" class="external-link"><img src="https://github.com/amjed-droid/riskcontrol/actions/workflows/R-CMD-check.yaml/badge.svg" alt="R-CMD-check"></a> <a href="https://amjed-droid.github.io/riskcontrol/"><img src="https://img.shields.io/badge/docs-pkgdown-blue.svg" alt="pkgdown"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License: MIT"></a></p>
 <p>Distribution-free risk control for predictive algorithms in R.</p>
 <p><code>riskcontrol</code> calibrates a one-parameter family of predictive algorithms on held-out data so that a user-chosen expected loss is controlled at a target level. It implements three complementary frameworks from the literature:</p>
 <table class="table">
@@ -116,6 +117,14 @@
 <span><span class="fu"><a href="reference/rcps_calibrate.html">rcps_calibrate</a></span><span class="op">(</span><span class="va">losses</span>, <span class="va">lambda</span>, alpha <span class="op">=</span> <span class="fl">0.1</span>, delta <span class="op">=</span> <span class="fl">0.1</span><span class="op">)</span></span>
 <span><span class="fu"><a href="reference/ltt_calibrate.html">ltt_calibrate</a></span><span class="op">(</span><span class="va">losses</span>, <span class="va">lambda</span>, alpha <span class="op">=</span> <span class="fl">0.1</span>, delta <span class="op">=</span> <span class="fl">0.1</span>,</span>
 <span>              method <span class="op">=</span> <span class="st">"fixed_sequence"</span><span class="op">)</span></span></code></pre></div>
+<p>Loss-matrix helpers return objects the calibrators accept directly, with no manual unpacking:</p>
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">lm</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/loss_matrix_multilabel.html">loss_matrix_multilabel</a></span><span class="op">(</span><span class="va">scores</span>, <span class="va">y</span>, loss <span class="op">=</span> <span class="st">"fnr"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="reference/crc_calibrate.html">crc_calibrate</a></span><span class="op">(</span><span class="va">lm</span>, alpha <span class="op">=</span> <span class="fl">0.1</span><span class="op">)</span></span>
+<span><span class="fu"><a href="reference/ltt_calibrate_multi.html">ltt_calibrate_multi</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>fnr <span class="op">=</span> <span class="va">lm</span>,</span>
+<span>                         fdr <span class="op">=</span> <span class="fu"><a href="reference/loss_matrix_multilabel.html">loss_matrix_multilabel</a></span><span class="op">(</span><span class="va">scores</span>, <span class="va">y</span>,</span>
+<span>                                                      loss <span class="op">=</span> <span class="st">"fdr"</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>                    alpha <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.1</span>, <span class="fl">0.2</span><span class="op">)</span>, method <span class="op">=</span> <span class="st">"holm"</span><span class="op">)</span></span></code></pre></div>
 <p>Before calibrating, <code>diagnose_calibration(losses, lambda, alpha = 0.1)</code> checks the input against each method’s assumptions and reports whether each method would find a feasible value.</p>
 <p>Each result includes a table with the empirical risk (and the relevant adjusted risk, upper bound or p-value) at every grid value, so the selection can be audited.</p>
 </div>

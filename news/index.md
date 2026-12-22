@@ -3,6 +3,12 @@
 ## riskcontrol 0.1.0.9000 (development version)
 
 - Initial development version.
+- All calibration functions and
+  [`diagnose_calibration()`](https://amjed-droid.github.io/riskcontrol/reference/diagnose_calibration.md)
+  accept a `riskcontrol_losses` object directly, taking `lambda` and `B`
+  from it;
+  [`ltt_calibrate_multi()`](https://amjed-droid.github.io/riskcontrol/reference/ltt_calibrate_multi.md)
+  accepts a list of such objects.
 - [`rcps_calibrate()`](https://amjed-droid.github.io/riskcontrol/reference/rcps_calibrate.md)
   gains `bound = "bernstein"`, the empirical Bernstein bound of Maurer
   and Pontil (2009).

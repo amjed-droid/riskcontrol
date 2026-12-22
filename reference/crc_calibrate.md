@@ -15,7 +15,7 @@ satisfies the inequality, the most conservative value is returned with
 ## Usage
 
 ``` r
-crc_calibrate(losses, lambda, alpha, B = 1)
+crc_calibrate(losses, lambda = NULL, alpha, B = 1)
 ```
 
 ## Arguments

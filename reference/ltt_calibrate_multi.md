@@ -18,7 +18,7 @@ rate together, where no single monotone loss exists.
 ``` r
 ltt_calibrate_multi(
   losses_list,
-  lambda,
+  lambda = NULL,
   alpha,
   delta = 0.1,
   B = 1,

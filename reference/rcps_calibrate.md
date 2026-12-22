@@ -15,7 +15,7 @@ is `FALSE`.
 ``` r
 rcps_calibrate(
   losses,
-  lambda,
+  lambda = NULL,
   alpha,
   delta = 0.1,
   B = 1,

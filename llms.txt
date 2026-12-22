@@ -1,5 +1,10 @@
 # riskcontrol
 
+[![R-CMD-check](https://github.com/amjed-droid/riskcontrol/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/amjed-droid/riskcontrol/actions/workflows/R-CMD-check.yaml)
+[![pkgdown](https://img.shields.io/badge/docs-pkgdown-blue.svg)](https://amjed-droid.github.io/riskcontrol/)
+[![License:
+MIT](https://img.shields.io/badge/license-MIT-green.svg)](https://amjed-droid.github.io/riskcontrol/LICENSE)
+
 Distribution-free risk control for predictive algorithms in R.
 
 `riskcontrol` calibrates a one-parameter family of predictive algorithms
@@ -39,6 +44,18 @@ crc_calibrate(losses, lambda, alpha = 0.1)
 rcps_calibrate(losses, lambda, alpha = 0.1, delta = 0.1)
 ltt_calibrate(losses, lambda, alpha = 0.1, delta = 0.1,
               method = "fixed_sequence")
+```
+
+Loss-matrix helpers return objects the calibrators accept directly, with
+no manual unpacking:
+
+``` r
+lm <- loss_matrix_multilabel(scores, y, loss = "fnr")
+crc_calibrate(lm, alpha = 0.1)
+ltt_calibrate_multi(list(fnr = lm,
+                         fdr = loss_matrix_multilabel(scores, y,
+                                                      loss = "fdr")),
+                    alpha = c(0.1, 0.2), method = "holm")
 ```
 
 Before calibrating, `diagnose_calibration(losses, lambda, alpha = 0.1)`

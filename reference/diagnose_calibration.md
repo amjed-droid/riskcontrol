@@ -12,7 +12,7 @@ sample is large enough for high-probability certification at `alpha` and
 ## Usage
 
 ``` r
-diagnose_calibration(losses, lambda, alpha = NULL, delta = 0.1, B = 1)
+diagnose_calibration(losses, lambda = NULL, alpha = NULL, delta = 0.1, B = 1)
 ```
 
 ## Arguments
