@@ -1,6 +1,8 @@
 # riskcontrol 0.1.0.9000 (development version)
 
 * Initial development version.
+* `plot()` methods for all calibration results, showing the empirical
+  risk, the compared bound or certified values, and the target level.
 * The Waudby-Smith-Ramdas bound is now solved with Brent's method
   instead of 60 bisection steps, about 3x faster on large grids with
   identical results.
