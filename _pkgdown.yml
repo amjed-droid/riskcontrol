@@ -23,6 +23,11 @@ reference:
       - ltt_calibrate_multi
       - hb_pvalue
       - calibrate_by_group
+  - title: Applying results
+    contents:
+      - prediction_sets
+      - binary_decisions
+      - prediction_intervals
   - title: Diagnostics
     contents:
       - diagnose_calibration

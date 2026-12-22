@@ -1,6 +1,9 @@
 # riskcontrol 0.1.0.9000 (development version)
 
 * Initial development version.
+* `prediction_sets()`, `binary_decisions()` and
+  `prediction_intervals()` apply a calibrated lambda (or a whole
+  calibration result) to new data.
 * `calibrate_by_group()`: group-conditional (Mondrian) risk control,
   calibrating separately within each group with an optional
   Bonferroni split of delta for a simultaneous guarantee.
