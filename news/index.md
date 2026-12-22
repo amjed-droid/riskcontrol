@@ -3,6 +3,26 @@
 ## riskcontrol 0.1.0.9000 (development version)
 
 - Initial development version.
+- Spatial bridge to `spconform`:
+  [`spatial_weights()`](https://amjed-droid.github.io/riskcontrol/reference/spatial_risk_control.md)
+  (Gaussian kernel weights as in spconform),
+  [`effective_sample_size()`](https://amjed-droid.github.io/riskcontrol/reference/spatial_risk_control.md)
+  and
+  [`crc_calibrate_weighted()`](https://amjed-droid.github.io/riskcontrol/reference/spatial_risk_control.md)
+  for spatially localized risk control, documented as practical local
+  calibration rather than an exact guarantee under spatial dependence.
+- [`prediction_sets()`](https://amjed-droid.github.io/riskcontrol/reference/apply_lambda.md),
+  [`binary_decisions()`](https://amjed-droid.github.io/riskcontrol/reference/apply_lambda.md)
+  and
+  [`prediction_intervals()`](https://amjed-droid.github.io/riskcontrol/reference/apply_lambda.md)
+  apply a calibrated lambda (or a whole calibration result) to new data.
+- [`calibrate_by_group()`](https://amjed-droid.github.io/riskcontrol/reference/calibrate_by_group.md):
+  group-conditional (Mondrian) risk control, calibrating separately
+  within each group with an optional Bonferroni split of delta for a
+  simultaneous guarantee.
+- [`plot()`](https://rdrr.io/r/graphics/plot.default.html) methods for
+  all calibration results, showing the empirical risk, the compared
+  bound or certified values, and the target level.
 - The Waudby-Smith-Ramdas bound is now solved with Brent’s method
   instead of 60 bisection steps, about 3x faster on large grids with
   identical results.

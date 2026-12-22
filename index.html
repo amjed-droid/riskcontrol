@@ -91,6 +91,18 @@
 <td>Every certified parameter value has risk at most <code>alpha</code>, simultaneously, with probability at least <code>1 - delta</code>; the loss need not be monotone</td>
 </tr>
 <tr>
+<td>
+<code><a href="reference/spatial_risk_control.html">crc_calibrate_weighted()</a></code> + <code><a href="reference/spatial_risk_control.html">spatial_weights()</a></code>
+</td>
+<td>Spatially localized risk control, bridging to the <code>spconform</code> package</td>
+<td>Practical local calibration under spatial dependence (not an exact guarantee; see the help page)</td>
+</tr>
+<tr>
+<td><code><a href="reference/calibrate_by_group.html">calibrate_by_group()</a></code></td>
+<td>Group-conditional (Mondrian) risk control</td>
+<td>The chosen method’s guarantee holds within every group, not only on average</td>
+</tr>
+<tr>
 <td><code><a href="reference/ltt_calibrate_multi.html">ltt_calibrate_multi()</a></code></td>
 <td>Learn then Test, multiple risks</td>
 <td>Every certified value controls all risks at their target levels simultaneously, with probability at least <code>1 - delta</code>

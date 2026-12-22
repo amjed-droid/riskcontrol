@@ -3,10 +3,13 @@
 <url><loc>https://amjed-droid.github.io/riskcontrol/LICENSE-text.html</loc></url>
 <url><loc>https://amjed-droid.github.io/riskcontrol/PROJECT_PLAN.html</loc></url>
 <url><loc>https://amjed-droid.github.io/riskcontrol/articles/index.html</loc></url>
+<url><loc>https://amjed-droid.github.io/riskcontrol/articles/real-data.html</loc></url>
 <url><loc>https://amjed-droid.github.io/riskcontrol/articles/riskcontrol.html</loc></url>
 <url><loc>https://amjed-droid.github.io/riskcontrol/authors.html</loc></url>
 <url><loc>https://amjed-droid.github.io/riskcontrol/index.html</loc></url>
 <url><loc>https://amjed-droid.github.io/riskcontrol/news/index.html</loc></url>
+<url><loc>https://amjed-droid.github.io/riskcontrol/reference/apply_lambda.html</loc></url>
+<url><loc>https://amjed-droid.github.io/riskcontrol/reference/calibrate_by_group.html</loc></url>
 <url><loc>https://amjed-droid.github.io/riskcontrol/reference/crc_calibrate.html</loc></url>
 <url><loc>https://amjed-droid.github.io/riskcontrol/reference/diagnose_calibration.html</loc></url>
 <url><loc>https://amjed-droid.github.io/riskcontrol/reference/empirical_risk.html</loc></url>
@@ -18,7 +21,9 @@
 <url><loc>https://amjed-droid.github.io/riskcontrol/reference/loss_matrix_regression.html</loc></url>
 <url><loc>https://amjed-droid.github.io/riskcontrol/reference/ltt_calibrate.html</loc></url>
 <url><loc>https://amjed-droid.github.io/riskcontrol/reference/ltt_calibrate_multi.html</loc></url>
+<url><loc>https://amjed-droid.github.io/riskcontrol/reference/plot.riskcontrol.html</loc></url>
 <url><loc>https://amjed-droid.github.io/riskcontrol/reference/rcps_calibrate.html</loc></url>
 <url><loc>https://amjed-droid.github.io/riskcontrol/reference/riskcontrol-package.html</loc></url>
+<url><loc>https://amjed-droid.github.io/riskcontrol/reference/spatial_risk_control.html</loc></url>
 </urlset>
 

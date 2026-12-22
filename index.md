@@ -17,6 +17,8 @@ literature:
 | [`crc_calibrate()`](https://amjed-droid.github.io/riskcontrol/reference/crc_calibrate.md) | Conformal Risk Control (Angelopoulos et al., 2024) | Expected test loss at most `alpha`, under exchangeability |
 | [`rcps_calibrate()`](https://amjed-droid.github.io/riskcontrol/reference/rcps_calibrate.md) | Risk-Controlling Prediction Sets (Bates et al., 2021) | Risk at most `alpha` with probability at least `1 - delta` over the calibration sample |
 | [`ltt_calibrate()`](https://amjed-droid.github.io/riskcontrol/reference/ltt_calibrate.md) | Learn then Test (Angelopoulos et al., 2022) | Every certified parameter value has risk at most `alpha`, simultaneously, with probability at least `1 - delta`; the loss need not be monotone |
+| [`crc_calibrate_weighted()`](https://amjed-droid.github.io/riskcontrol/reference/spatial_risk_control.md) + [`spatial_weights()`](https://amjed-droid.github.io/riskcontrol/reference/spatial_risk_control.md) | Spatially localized risk control, bridging to the `spconform` package | Practical local calibration under spatial dependence (not an exact guarantee; see the help page) |
+| [`calibrate_by_group()`](https://amjed-droid.github.io/riskcontrol/reference/calibrate_by_group.md) | Group-conditional (Mondrian) risk control | The chosen method’s guarantee holds within every group, not only on average |
 | [`ltt_calibrate_multi()`](https://amjed-droid.github.io/riskcontrol/reference/ltt_calibrate_multi.md) | Learn then Test, multiple risks | Every certified value controls all risks at their target levels simultaneously, with probability at least `1 - delta` |
 
 ## Input convention

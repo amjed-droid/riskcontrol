@@ -43,6 +43,13 @@
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.1.0.9000" id="riskcontrol-0109000-development-version">riskcontrol 0.1.0.9000 (development version)<a class="anchor" aria-label="anchor" href="#riskcontrol-0109000-development-version"></a></h2>
 <ul><li>Initial development version.</li>
+<li>Spatial bridge to <code>spconform</code>: <code><a href="../reference/spatial_risk_control.html">spatial_weights()</a></code> (Gaussian kernel weights as in spconform), <code><a href="../reference/spatial_risk_control.html">effective_sample_size()</a></code> and <code><a href="../reference/spatial_risk_control.html">crc_calibrate_weighted()</a></code> for spatially localized risk control, documented as practical local calibration rather than an exact guarantee under spatial dependence.</li>
+<li>
+<code><a href="../reference/apply_lambda.html">prediction_sets()</a></code>, <code><a href="../reference/apply_lambda.html">binary_decisions()</a></code> and <code><a href="../reference/apply_lambda.html">prediction_intervals()</a></code> apply a calibrated lambda (or a whole calibration result) to new data.</li>
+<li>
+<code><a href="../reference/calibrate_by_group.html">calibrate_by_group()</a></code>: group-conditional (Mondrian) risk control, calibrating separately within each group with an optional Bonferroni split of delta for a simultaneous guarantee.</li>
+<li>
+<code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> methods for all calibration results, showing the empirical risk, the compared bound or certified values, and the target level.</li>
 <li>The Waudby-Smith-Ramdas bound is now solved with Brent’s method instead of 60 bisection steps, about 3x faster on large grids with identical results.</li>
 <li>All calibration functions and <code><a href="../reference/diagnose_calibration.html">diagnose_calibration()</a></code> accept a <code>riskcontrol_losses</code> object directly, taking <code>lambda</code> and <code>B</code> from it; <code><a href="../reference/ltt_calibrate_multi.html">ltt_calibrate_multi()</a></code> accepts a list of such objects.</li>
 <li>
