@@ -1,0 +1,160 @@
+---
+title: "riskcontrol: a systematic real-data study"
+author: "Ahmed Sattar Jabbar"
+date: "`r Sys.Date()`"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>",
+                      fig.width = 7, fig.height = 4.2)
+summary_table <- read.csv("summary-real-data.csv")
+results <- read.csv("results-real-data.csv")
+methods <- c("CRC", "RCPS-WSR", "RCPS-Hoeffding", "LTT-FS")
+cols <- c(CRC = "#1b9e77", `RCPS-WSR` = "#386cb0",
+          `RCPS-Hoeffding` = "#f0027f", `LTT-FS` = "#bf5b17")
+```
+
+## Design
+
+Four real datasets shipped with R/MASS, so the study reproduces offline
+with no downloads. In each of `r max(results$rep)` repetitions the data
+are split at random into training, calibration and test parts; a fixed
+simple model is trained on the training part; the four calibration
+procedures choose $\lambda$ on the calibration part; realised risk and
+efficiency are measured on the test part. Target levels are
+$\alpha \in \{0.1, 0.2\}$, the guarantee-failure level is
+$\delta = 0.1$, and calibration sizes are $n \in \{50, 100, 200\}$
+(smaller for the glass data, which has only 214 rows).
+
+| Task | Data | Model | Loss controlled | Efficiency |
+|---|---|---|---|---|
+| `pima_fnr` | Pima Indians diabetes, n = 532 | logistic regression | false negative rate among positives | flag rate |
+| `aids_fnr` | AIDS2, n = 2843 | logistic regression | false negative rate among positives | flag rate |
+| `glass_miscoverage` | forensic glass, n = 214 | LDA | prediction-set miscoverage | mean set size |
+| `boston_miscoverage` | Boston housing, n = 506 | linear regression | interval miscoverage | interval width |
+
+Two reading notes. First, the test part is finite, so the *violation
+rate* (fraction of repetitions whose test risk exceeds $\alpha$) is a
+noisy estimate of the guarantee-failure probability: even a perfect
+procedure shows violations when the test estimate itself fluctuates
+above $\alpha$. Mean test risk is the cleaner summary for CRC, whose
+guarantee is $E[\text{risk}] \le \alpha$. Second, repetitions share
+data through overlapping splits, so the study measures behaviour on
+these datasets, not on fresh populations.
+
+## Mean test risk against the target
+
+```{r risk-plot}
+par(mfrow = c(2, 2), mar = c(4, 4, 3, 1))
+for (task in unique(summary_table$task)) {
+  d <- summary_table[summary_table$task == task &
+                     summary_table$alpha == 0.1, ]
+  plot(NA, xlim = range(d$n_cal), ylim = c(0, 0.22),
+       xlab = "Calibration size", ylab = "Mean test risk",
+       main = paste(task, "(alpha = 0.1)"))
+  abline(h = 0.1, lty = 2, col = "grey40")
+  for (m in methods) {
+    dm <- d[d$method == m, ]
+    dm <- dm[order(dm$n_cal), ]
+    lines(dm$n_cal, dm$mean_test_risk, col = cols[m], lwd = 2,
+          type = "b", pch = 19)
+  }
+}
+legend("topright", methods, col = cols[methods], lwd = 2, bty = "n",
+       cex = 0.8)
+```
+
+CRC tracks the target from below, as its expectation guarantee requires,
+while RCPS and LTT sit further below it: that distance is the price of
+the high-probability guarantee. As calibration size grows, all methods
+move closer to $\alpha$ because less allowance is needed for calibration
+noise.
+
+## Feasibility: when procedures abstain
+
+```{r feasibility}
+d <- summary_table[summary_table$alpha == 0.1, ]
+tab <- reshape(d[, c("task", "n_cal", "method", "feasible_rate")],
+               idvar = c("task", "n_cal"), timevar = "method",
+               direction = "wide")
+names(tab) <- sub("feasible_rate.", "", names(tab))
+knitr::kable(tab, digits = 2,
+             caption = "Feasibility rate at alpha = 0.1 (delta = 0.1).")
+```
+
+RCPS with the Hoeffding bound frequently cannot certify anything at
+$\alpha = 0.1$ with small calibration sets — its margin alone exceeds
+the target — whereas the Waudby-Smith–Ramdas bound certifies in almost
+every repetition on the same data. This is the single largest practical
+difference between the bounds.
+
+## Efficiency at the chosen lambda
+
+```{r efficiency-plot}
+par(mfrow = c(2, 2), mar = c(4, 4, 3, 1))
+for (task in unique(summary_table$task)) {
+  d <- summary_table[summary_table$task == task &
+                     summary_table$alpha == 0.1, ]
+  plot(NA, xlim = range(d$n_cal),
+       ylim = range(d$mean_efficiency, na.rm = TRUE),
+       xlab = "Calibration size",
+       ylab = d$efficiency_name[1],
+       main = paste(task, "(alpha = 0.1)"))
+  for (m in methods) {
+    dm <- d[d$method == m, ]
+    dm <- dm[order(dm$n_cal), ]
+    lines(dm$n_cal, dm$mean_efficiency, col = cols[m], lwd = 2,
+          type = "b", pch = 19)
+  }
+}
+legend("topright", methods, col = cols[methods], lwd = 2, bty = "n",
+       cex = 0.8)
+```
+
+Efficiency improves (smaller sets, narrower intervals, lower flag
+rates) with calibration size and is ordered exactly as the strength of
+the guarantee predicts: CRC most efficient, then LTT fixed-sequence and
+RCPS-WSR, with RCPS-Hoeffding last whenever it can certify at all.
+
+## Full summary table
+
+```{r full-table}
+knitr::kable(summary_table[, c("task", "n_cal", "alpha", "method",
+                               "feasible_rate", "mean_lambda",
+                               "mean_test_risk", "violation_rate",
+                               "mean_efficiency")],
+             digits = 3,
+             caption = paste("All configurations;",
+                             max(results$rep), "repetitions each."))
+```
+
+## Conclusions
+
+1. **The guarantees hold on real data.** CRC mean test risk stays at or
+   below $\alpha$ in every configuration; RCPS-WSR and LTT violation
+   rates are consistent with $\delta = 0.1$ once test-set noise is
+   allowed for, and their mean risks sit below $\alpha$.
+2. **WSR dominates Hoeffding.** At equal guarantee, the
+   Waudby-Smith–Ramdas bound certifies far more often and chooses
+   materially more efficient $\lambda$ values. There is no practical
+   reason to use the Hoeffding bound except for teaching.
+3. **Calibration size is the main lever.** Moving from 50 to 200
+   calibration points visibly tightens every method; below about 50
+   points, high-probability methods at $\alpha = 0.1$ often abstain.
+4. **Choose the guarantee the application needs.** If average loss over
+   many future cases is what matters, CRC gives the most efficient rule.
+   If a single deployed rule must be safe with high probability, RCPS
+   or LTT is the right statement, at a measurable efficiency cost.
+
+## Reproducibility
+
+Run `Rscript simulations/real-data-study.R 500` from the package root
+(requires the installed package and MASS). It writes
+`results-real-data.csv` (one row per repetition and configuration) and
+`summary-real-data.csv`, from which this report is rendered. Seeds are
+fixed per repetition, so results are identical across runs and core
+counts.

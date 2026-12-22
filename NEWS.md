@@ -1,0 +1,17 @@
+# riskcontrol 0.1.0.9000 (development version)
+
+* Initial development version.
+* `crc_calibrate()`: conformal risk control over a lambda grid.
+* `rcps_calibrate()`: risk-controlling prediction sets with the
+  Waudby-Smith-Ramdas hedged capital bound (default) or a Hoeffding
+  upper confidence bound; abstains when no grid value certifies the bound.
+* `ltt_calibrate()`: Learn then Test with Hoeffding-Bentkus p-values
+  (`hb_pvalue()`) and Bonferroni, Holm or fixed-sequence testing.
+* `empirical_risk()`: mean calibration loss per grid value.
+* A vignette, "Distribution-free risk control with riskcontrol",
+  comparing the three guarantees on a multi-label example with an
+  empirical check of each guarantee by simulation.
+* Loss-matrix helpers `loss_matrix_classification()`,
+  `loss_matrix_multilabel()` (FNR/FDR), `loss_matrix_binary()`
+  (FNR/FPR) and `loss_matrix_regression()` (interval miscoverage),
+  returning matrices ready for the calibration functions.

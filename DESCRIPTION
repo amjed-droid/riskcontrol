@@ -1,0 +1,23 @@
+Package: riskcontrol
+Type: Package
+Title: Distribution-Free Risk Control for Predictive Algorithms
+Version: 0.1.0.9000
+Authors@R: person(given = "Ahmed Sattar", family = "Jabbar",
+                  email = "ahmed.state.me@gmail.com",
+                  role = c("aut", "cre"),
+                  comment = c(ORCID = "0009-0006-4614-735X"))
+Description: Calibrates a one-parameter family of predictive algorithms on
+    held-out data so that a user-chosen expected loss is controlled at a
+    target level. Implements conformal risk control (Angelopoulos, Bates,
+    Fisch, Lei and Schuster, 2024), risk-controlling prediction sets with
+    Waudby-Smith-Ramdas or Hoeffding upper confidence bounds (Bates, Angelopoulos, Lei, Malik and
+    Jordan, 2021), and the Learn then Test framework with Hoeffding-Bentkus
+    p-values and Bonferroni, Holm or fixed-sequence testing (Angelopoulos,
+    Bates, Candes, Jordan and Lei, 2022).
+License: MIT + file LICENSE
+URL: https://github.com/amjed-droid/riskcontrol
+BugReports: https://github.com/amjed-droid/riskcontrol/issues
+Encoding: UTF-8
+Suggests: knitr, rmarkdown, testthat (>= 3.0.0)
+VignetteBuilder: knitr
+Config/testthat/edition: 3

@@ -1,0 +1,8 @@
+.Rhistory
+.RData
+.Ruserdata
+*.Rcheck/
+*.tar.gz
+.Rproj.user/
+simulations/results-real-data.csv
+simulations/run.log
