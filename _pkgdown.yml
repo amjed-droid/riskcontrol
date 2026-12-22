@@ -35,6 +35,10 @@ reference:
     contents:
       - diagnose_calibration
       - empirical_risk
+  - title: Package and plotting
+    contents:
+      - riskcontrol-package
+      - plot.riskcontrol
   - title: Loss matrices
     desc: >
       Build calibration loss matrices from model scores.
@@ -48,6 +52,7 @@ articles:
   - title: Articles
     contents:
       - riskcontrol
+      - real-data
 
 navbar:
   structure:
