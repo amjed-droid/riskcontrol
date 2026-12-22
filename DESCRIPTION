@@ -19,7 +19,7 @@ URL: https://amjed-droid.github.io/riskcontrol/,
     https://github.com/amjed-droid/riskcontrol
 BugReports: https://github.com/amjed-droid/riskcontrol/issues
 Encoding: UTF-8
-Suggests: knitr, rmarkdown, testthat (>= 3.0.0)
+Suggests: knitr, MASS, rmarkdown, testthat (>= 3.0.0)
 VignetteBuilder: knitr
 Config/testthat/edition: 3
 RoxygenNote: 7.3.1
