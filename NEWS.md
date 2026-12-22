@@ -5,6 +5,8 @@
   Bernstein bound of Maurer and Pontil (2009).
 * `hb_pvalue()` and `ltt_calibrate()` gain `binary = TRUE` for the
   tighter Hoeffding-Bentkus p-value for 0/1 losses.
+* `diagnose_calibration()`: pre-flight checks of a loss matrix
+  (monotonicity, range, calibration size, per-method feasibility).
 * `ltt_calibrate_multi()`: Learn then Test for several simultaneous
   risks (e.g. FNR and FDR together) with joint FWER control.
 * `crc_calibrate()`: conformal risk control over a lambda grid.

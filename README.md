@@ -37,6 +37,10 @@ ltt_calibrate(losses, lambda, alpha = 0.1, delta = 0.1,
               method = "fixed_sequence")
 ```
 
+Before calibrating, `diagnose_calibration(losses, lambda, alpha = 0.1)`
+checks the input against each method's assumptions and reports
+whether each method would find a feasible value.
+
 Each result includes a table with the empirical risk (and the relevant
 adjusted risk, upper bound or p-value) at every grid value, so the
 selection can be audited.
