@@ -23,6 +23,9 @@ reference:
       - ltt_calibrate_multi
       - hb_pvalue
       - calibrate_by_group
+      - spatial_weights
+      - effective_sample_size
+      - crc_calibrate_weighted
   - title: Applying results
     contents:
       - prediction_sets

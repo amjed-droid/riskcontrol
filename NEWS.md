@@ -1,6 +1,11 @@
 # riskcontrol 0.1.0.9000 (development version)
 
 * Initial development version.
+* Spatial bridge to `spconform`: `spatial_weights()` (Gaussian
+  kernel weights as in spconform), `effective_sample_size()` and
+  `crc_calibrate_weighted()` for spatially localized risk control,
+  documented as practical local calibration rather than an exact
+  guarantee under spatial dependence.
 * `prediction_sets()`, `binary_decisions()` and
   `prediction_intervals()` apply a calibrated lambda (or a whole
   calibration result) to new data.
