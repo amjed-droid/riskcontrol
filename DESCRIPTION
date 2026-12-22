@@ -15,7 +15,8 @@ Description: Calibrates a one-parameter family of predictive algorithms on
     p-values and Bonferroni, Holm or fixed-sequence testing (Angelopoulos,
     Bates, Candes, Jordan and Lei, 2022).
 License: MIT + file LICENSE
-URL: https://github.com/amjed-droid/riskcontrol
+URL: https://amjed-droid.github.io/riskcontrol/,
+    https://github.com/amjed-droid/riskcontrol
 BugReports: https://github.com/amjed-droid/riskcontrol/issues
 Encoding: UTF-8
 Suggests: knitr, rmarkdown, testthat (>= 3.0.0)
