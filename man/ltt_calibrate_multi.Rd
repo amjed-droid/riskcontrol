@@ -6,7 +6,7 @@
 \usage{
 ltt_calibrate_multi(
   losses_list,
-  lambda,
+  lambda = NULL,
   alpha,
   delta = 0.1,
   B = 1,

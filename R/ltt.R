@@ -100,9 +100,11 @@ hb_pvalue <- function(risk_hat, n, alpha, binary = FALSE) {
 #' aggressive values, stopping at the first value that cannot be
 #' certified, so the certified set is a suffix of the grid.
 #'
-#' @param losses Numeric matrix of calibration losses in `[0, B]`; rows are
-#'   calibration observations and columns correspond to `lambda`. No
-#'   monotonicity is required.
+#' @param losses Numeric matrix of calibration losses in `[0, B]` (rows are
+#'   calibration observations, columns correspond to `lambda`; no
+#'   monotonicity required), or a `riskcontrol_losses` object from a
+#'   loss-matrix helper, in which case `lambda` and `B` are taken from
+#'   the object.
 #' @param lambda Candidate parameter values ordered from most aggressive
 #'   (least conservative) to safest (most conservative). The first
 #'   certified value in this order is reported as `lambda_hat`.
@@ -129,10 +131,12 @@ hb_pvalue <- function(risk_hat, n, alpha, binary = FALSE) {
 #' ltt_calibrate(losses, lambda, alpha = 0.1, delta = 0.1,
 #'               method = "fixed_sequence")
 #' @export
-ltt_calibrate <- function(losses, lambda, alpha, delta = 0.1, B = 1,
+ltt_calibrate <- function(losses, lambda = NULL, alpha, delta = 0.1, B = 1,
                           method = c("bonferroni", "holm",
                                      "fixed_sequence"),
                           binary = FALSE) {
+  resolved <- .resolve_losses(losses, lambda, B, missing(B))
+  losses <- resolved$losses; lambda <- resolved$lambda; B <- resolved$B
   method <- match.arg(method)
   .validate_losses(losses, lambda, B = B)
   .validate_alpha(alpha, B = B)
@@ -252,7 +256,7 @@ print.riskcontrol_ltt <- function(x, ...) {
 #'                     lambda, alpha = c(0.1, 0.2), delta = 0.1,
 #'                     method = "holm", binary = TRUE)
 #' @export
-ltt_calibrate_multi <- function(losses_list, lambda, alpha, delta = 0.1,
+ltt_calibrate_multi <- function(losses_list, lambda = NULL, alpha, delta = 0.1,
                                 B = 1,
                                 method = c("bonferroni", "holm",
                                            "fixed_sequence"),
@@ -260,6 +264,25 @@ ltt_calibrate_multi <- function(losses_list, lambda, alpha, delta = 0.1,
   method <- match.arg(method)
   if (!is.list(losses_list) || length(losses_list) < 1L) {
     stop("`losses_list` must be a non-empty list of loss matrices.",
+         call. = FALSE)
+  }
+  # Elements may be riskcontrol_losses objects carrying their own grid.
+  if (any(vapply(losses_list, inherits, logical(1),
+                 "riskcontrol_losses"))) {
+    grids <- lapply(losses_list, function(x) {
+      if (inherits(x, "riskcontrol_losses")) x$lambda else lambda
+    })
+    if (is.null(lambda)) lambda <- grids[[1L]]
+    if (!all(vapply(grids, function(g) isTRUE(all.equal(g, lambda)),
+                    logical(1)))) {
+      stop("All risks must share the same `lambda` grid.", call. = FALSE)
+    }
+    losses_list <- lapply(losses_list, function(x) {
+      if (inherits(x, "riskcontrol_losses")) x$losses else x
+    })
+  }
+  if (is.null(lambda)) {
+    stop("`lambda` is required when `losses_list` contains matrices.",
          call. = FALSE)
   }
   K <- length(losses_list)

@@ -97,3 +97,26 @@ empirical_risk <- function(losses) {
   }
   unname(colMeans(losses))
 }
+
+# Resolve the `losses` argument of the calibration functions: either a
+# numeric matrix with explicit `lambda`, or a `riskcontrol_losses`
+# object from a loss-matrix helper, which carries its own lambda and B.
+.resolve_losses <- function(losses, lambda, B, B_missing) {
+  if (inherits(losses, "riskcontrol_losses")) {
+    if (!is.null(lambda) && !isTRUE(all.equal(lambda, losses$lambda))) {
+      stop("`lambda` does not match the lambda stored in the ",
+           "`riskcontrol_losses` object; omit `lambda` to use the ",
+           "stored grid.", call. = FALSE)
+    }
+    list(losses = losses$losses, lambda = losses$lambda,
+         B = if (B_missing) losses$B else B,
+         monotone = losses$monotone)
+  } else {
+    if (is.null(lambda)) {
+      stop("`lambda` is required when `losses` is a matrix; it can be ",
+           "omitted only for a `riskcontrol_losses` object.",
+           call. = FALSE)
+    }
+    list(losses = losses, lambda = lambda, B = B, monotone = NA)
+  }
+}

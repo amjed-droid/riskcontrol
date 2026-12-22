@@ -1,6 +1,9 @@
 # riskcontrol 0.1.0.9000 (development version)
 
 * Initial development version.
+* All calibration functions and `diagnose_calibration()` accept a
+  `riskcontrol_losses` object directly, taking `lambda` and `B` from
+  it; `ltt_calibrate_multi()` accepts a list of such objects.
 * `rcps_calibrate()` gains `bound = "bernstein"`, the empirical
   Bernstein bound of Maurer and Pontil (2009).
 * `hb_pvalue()` and `ltt_calibrate()` gain `binary = TRUE` for the

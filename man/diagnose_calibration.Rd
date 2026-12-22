@@ -2,7 +2,7 @@
 \alias{diagnose_calibration}
 \title{Diagnose a calibration loss matrix before calibrating}
 \usage{
-diagnose_calibration(losses, lambda, alpha = NULL, delta = 0.1, B = 1)
+diagnose_calibration(losses, lambda = NULL, alpha = NULL, delta = 0.1, B = 1)
 }
 \arguments{
 \item{losses}{Numeric matrix of calibration losses; rows are

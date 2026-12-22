@@ -95,8 +95,10 @@
 #' rcps_calibrate(losses, lambda, alpha = 0.1, delta = 0.1,
 #'                bound = "hoeffding")
 #' @export
-rcps_calibrate <- function(losses, lambda, alpha, delta = 0.1, B = 1,
+rcps_calibrate <- function(losses, lambda = NULL, alpha, delta = 0.1, B = 1,
                            bound = c("wsr", "hoeffding", "bernstein")) {
+  resolved <- .resolve_losses(losses, lambda, B, missing(B))
+  losses <- resolved$losses; lambda <- resolved$lambda; B <- resolved$B
   bound <- match.arg(bound)
   .validate_losses(losses, lambda, B = B,
                    require_increasing_lambda = TRUE,

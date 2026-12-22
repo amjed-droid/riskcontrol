@@ -2,7 +2,7 @@
 \alias{crc_calibrate}
 \title{Conformal risk control calibration}
 \usage{
-crc_calibrate(losses, lambda, alpha, B = 1)
+crc_calibrate(losses, lambda = NULL, alpha, B = 1)
 }
 \arguments{
 \item{losses}{Numeric matrix of calibration losses in \eqn{[0, B]}; rows are

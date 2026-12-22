@@ -10,8 +10,9 @@
 #' high-probability certification at `alpha` and `delta`, and whether
 #' each method would find a feasible value.
 #'
-#' @param losses Numeric matrix of calibration losses; rows are
-#'   calibration observations, columns correspond to `lambda`.
+#' @param losses Numeric matrix of calibration losses (rows are
+#'   calibration observations, columns correspond to `lambda`), or a
+#'   `riskcontrol_losses` object from a loss-matrix helper.
 #' @param lambda Candidate parameter values, ordered from most
 #'   aggressive (least conservative) to safest (most conservative).
 #' @param alpha Optional target risk level. When supplied, feasibility
@@ -31,8 +32,10 @@
 #' losses <- outer(scores, lambda, function(s, l) as.numeric(s > l))
 #' diagnose_calibration(losses, lambda, alpha = 0.1)
 #' @export
-diagnose_calibration <- function(losses, lambda, alpha = NULL,
+diagnose_calibration <- function(losses, lambda = NULL, alpha = NULL,
                                  delta = 0.1, B = 1) {
+  resolved <- .resolve_losses(losses, lambda, B, missing(B))
+  losses <- resolved$losses; lambda <- resolved$lambda; B <- resolved$B
   checks <- list()
   add <- function(check, status, detail) {
     checks[[length(checks) + 1L]] <<- data.frame(

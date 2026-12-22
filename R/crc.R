@@ -14,9 +14,10 @@
 #' `feasible = FALSE`, following the convention of the original paper; the
 #' guarantee then rests on the loss at that value not exceeding `alpha`.
 #'
-#' @param losses Numeric matrix of calibration losses in `[0, B]`; rows are
-#'   calibration observations, columns correspond to `lambda`, and each row
-#'   must be non-increasing.
+#' @param losses Numeric matrix of calibration losses in `[0, B]` (rows are
+#'   calibration observations, columns correspond to `lambda`, each row
+#'   non-increasing), or a `riskcontrol_losses` object from a loss-matrix
+#'   helper, in which case `lambda` and `B` are taken from the object.
 #' @param lambda Strictly increasing candidate parameter values, ordered
 #'   from least to most conservative. Include the most conservative value
 #'   available, at which the loss should not exceed `alpha`.
@@ -39,7 +40,9 @@
 #' losses <- outer(scores, lambda, function(s, l) as.numeric(s > l))
 #' crc_calibrate(losses, lambda, alpha = 0.1)
 #' @export
-crc_calibrate <- function(losses, lambda, alpha, B = 1) {
+crc_calibrate <- function(losses, lambda = NULL, alpha, B = 1) {
+  resolved <- .resolve_losses(losses, lambda, B, missing(B))
+  losses <- resolved$losses; lambda <- resolved$lambda; B <- resolved$B
   .validate_losses(losses, lambda, B = B,
                    require_increasing_lambda = TRUE,
                    require_monotone_loss = TRUE)

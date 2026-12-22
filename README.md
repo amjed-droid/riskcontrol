@@ -41,6 +41,18 @@ ltt_calibrate(losses, lambda, alpha = 0.1, delta = 0.1,
               method = "fixed_sequence")
 ```
 
+Loss-matrix helpers return objects the calibrators accept directly,
+with no manual unpacking:
+
+```r
+lm <- loss_matrix_multilabel(scores, y, loss = "fnr")
+crc_calibrate(lm, alpha = 0.1)
+ltt_calibrate_multi(list(fnr = lm,
+                         fdr = loss_matrix_multilabel(scores, y,
+                                                      loss = "fdr")),
+                    alpha = c(0.1, 0.2), method = "holm")
+```
+
 Before calibrating, `diagnose_calibration(losses, lambda, alpha = 0.1)`
 checks the input against each method's assumptions and reports
 whether each method would find a feasible value.
