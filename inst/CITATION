@@ -1,0 +1,8 @@
+bibentry(
+  bibtype = "Manual",
+  title = "{riskcontrol}: Distribution-Free Risk Control",
+  author = person("Ahmed Sattar", "Jabbar"),
+  year = "2026",
+  note = "R package version 0.1.0.9000",
+  url = "https://amjed-droid.github.io/riskcontrol/"
+)

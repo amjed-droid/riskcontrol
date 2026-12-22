@@ -1,5 +1,9 @@
 # riskcontrol
 
+[![R-CMD-check](https://github.com/amjed-droid/riskcontrol/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/amjed-droid/riskcontrol/actions/workflows/R-CMD-check.yaml)
+[![pkgdown](https://img.shields.io/badge/docs-pkgdown-blue.svg)](https://amjed-droid.github.io/riskcontrol/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+
 Distribution-free risk control for predictive algorithms in R.
 
 `riskcontrol` calibrates a one-parameter family of predictive algorithms on
