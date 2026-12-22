@@ -15,24 +15,21 @@
   sigma2 <- (0.25 + cumsum((x - mu_hat)^2)) / (1 + i)
   # nu_i uses sigma2_{i-1}, with sigma2_0 = 1/4.
   sigma2_prev <- c(0.25, sigma2[-n])
+  if (n == 1L) sigma2_prev <- 0.25
   nu <- pmin(1, sqrt(2 * log(1 / delta) / (n * sigma2_prev)))
 
-  # max_i log K_i(R) + log(delta); the bound is its root in R.
-  f <- function(R) {
-    max(cumsum(log(1 - nu * (x - R)))) + log(delta)
-  }
+  # max_i log K_i(R) + log(delta); the bound is its root in R. Brent's
+  # method (uniroot) needs far fewer evaluations than bisection; the
+  # tolerance is added back so the returned value stays on the safe
+  # side of the root.
+  a <- 1 - nu * x
+  f <- function(R) max(cumsum(log(a + nu * R))) + log(delta)
   if (f(1) <= 0) {
     # Even R = 1 does not cross the threshold (e.g. all losses are 1);
     # the trivial bound is the only valid statement.
     return(1)
   }
-  lo <- 0
-  hi <- 1
-  for (iter in seq_len(60L)) {
-    mid <- (lo + hi) / 2
-    if (f(mid) > 0) hi <- mid else lo <- mid
-  }
-  hi
+  min(1, stats::uniroot(f, c(0, 1), tol = 1e-10)$root + 1e-10)
 }
 
 #' Risk-controlling prediction sets calibration

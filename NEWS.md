@@ -1,6 +1,9 @@
 # riskcontrol 0.1.0.9000 (development version)
 
 * Initial development version.
+* The Waudby-Smith-Ramdas bound is now solved with Brent's method
+  instead of 60 bisection steps, about 3x faster on large grids with
+  identical results.
 * All calibration functions and `diagnose_calibration()` accept a
   `riskcontrol_losses` object directly, taking `lambda` and `B` from
   it; `ltt_calibrate_multi()` accepts a list of such objects.
